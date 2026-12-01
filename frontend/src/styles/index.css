@@ -1,0 +1,254 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* 预留滚动条槽位：防止滚动条出现/消失引起页面横向抖动 */
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-bgMain text-ink font-sans min-h-screen antialiased;
+  }
+
+  /* 品牌色选中态 */
+  ::selection {
+    background: rgba(59, 130, 246, 0.2);
+    color: #0f172a;
+  }
+
+  /* 细腻滚动条 */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #3b82f6;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2563eb;
+  }
+}
+
+@layer components {
+  /* 站点标准卡片：圆角 + 描边 + 主阴影 */
+  .card {
+    @apply rounded-2xl border border-slate-200 shadow-card;
+  }
+
+  /* 背景装饰圆 */
+  .decor-circle {
+    @apply rounded-full absolute z-0;
+  }
+
+  /* 毛玻璃文章卡片 */
+  .article-card {
+    @apply relative overflow-hidden bg-white rounded-2xl p-5
+      border border-slate-200/80
+      shadow-[0_2px_12px_rgba(15,23,42,0.05)]
+      transition-all duration-300
+      hover:shadow-[0_12px_32px_rgba(59,130,246,0.12)]
+      hover:border-brand/30
+      hover:-translate-y-1;
+  }
+
+  /* 顶部毛玻璃导航 */
+  .glass-header {
+    @apply bg-white/90 backdrop-blur-md border-b border-slate-200/80;
+  }
+
+  /* 渐变卡片（蓝 → 青） */
+  .gradient-card {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+  }
+
+  /* 头像渐变环（蓝 → 青 → 橙 弧光） */
+  .avatar-ring {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4 55%, #fb923c);
+    padding: 4px;
+  }
+
+  /* 面板卡片 */
+  .panel {
+    @apply bg-white rounded-2xl p-5
+      border border-slate-200/80
+      shadow-[0_2px_12px_rgba(15,23,42,0.05)]
+      transition-all duration-300
+      hover:shadow-[0_12px_32px_rgba(59,130,246,0.12)]
+      hover:border-brand/30
+      hover:-translate-y-1;
+  }
+
+  /* 归档时间线条目 */
+  .archive-item {
+    @apply flex items-center gap-3 py-2 rounded-lg px-2 -mx-2
+      transition-all duration-200 hover:text-blue-600 hover:translate-x-1.5;
+  }
+}
+
+/* 胶片颗粒质感 */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* 路由切换过渡（无 View Transitions 时的回退）：出场快、入场缓 */
+.page-enter-active {
+  transition: opacity 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.page-leave-active {
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.page-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* —— View Transitions API（Edge/Chrome）—— */
+/* 旧页快出、新页缓入，交叉淡化掩盖 AGENT 高度跳变 */
+::view-transition-old(root) {
+  animation: vt-out 0.15s ease both;
+}
+::view-transition-new(root) {
+  animation: vt-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 导航栏单独命名：不参与淡化，全程稳定不闪 */
+.glass-header {
+  view-transition-name: site-nav;
+}
+::view-transition-group(site-nav) {
+  animation-duration: 0.28s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* 页脚独立淡入淡出（进出 AGENT 时不突兀） */
+.site-footer {
+  view-transition-name: site-footer;
+}
+::view-transition-group(site-footer) {
+  animation-duration: 0.22s;
+  animation-timing-function: ease;
+}
+
+/* 用户要求减弱动效时：禁用 VT 动画 */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* —— 文章详情正文排版 —— */
+.article-prose {
+  @apply text-[15.5px] leading-[1.9] text-gray-700;
+}
+
+.article-prose h2 {
+  @apply font-display font-bold text-2xl text-ink mt-10 mb-4 pb-2 border-b border-slate-100;
+}
+.article-prose h2:first-child {
+  @apply mt-0;
+}
+
+.article-prose h3 {
+  @apply font-display font-bold text-xl text-ink mt-8 mb-3;
+}
+
+.article-prose p {
+  @apply my-4;
+}
+
+.article-prose strong {
+  @apply text-ink font-semibold;
+}
+
+.article-prose a {
+  @apply text-brand underline underline-offset-2 hover:text-blue-700;
+}
+
+.article-prose ul,
+.article-prose ol {
+  @apply my-4 pl-6 space-y-2;
+}
+.article-prose ul {
+  list-style: disc;
+}
+.article-prose ol {
+  list-style: decimal;
+}
+.article-prose li {
+  @apply pl-1;
+}
+.article-prose li::marker {
+  @apply text-brand;
+}
+
+.article-prose blockquote {
+  @apply my-6 px-5 py-4 bg-brand/5 border-l-4 border-brand rounded-r-xl text-gray-600;
+}
+.article-prose blockquote p {
+  @apply my-1;
+}
+
+.article-prose pre {
+  @apply my-6 p-5 rounded-xl bg-slate-50 border border-slate-200 overflow-x-auto text-[13.5px] leading-relaxed;
+}
+.article-prose code {
+  @apply font-mono text-[0.9em];
+}
+.article-prose p code,
+.article-prose li code,
+.article-prose blockquote code {
+  @apply px-1.5 py-0.5 rounded bg-slate-100 text-rose-600 border border-slate-200;
+}
+.article-prose pre code {
+  @apply px-0 py-0 rounded-none bg-transparent text-slate-700 border-0;
+}
+
+.article-prose hr {
+  @apply my-8 border-0 h-px bg-gradient-to-r from-brand/40 via-accent/30 to-transparent;
+}
+
+.article-prose table {
+  @apply w-full my-6 text-sm border-collapse overflow-hidden rounded-xl;
+}
+.article-prose th {
+  @apply bg-slate-50 text-ink font-semibold text-left px-4 py-3 border border-slate-200;
+}
+.article-prose td {
+  @apply px-4 py-3 border border-slate-200;
+}
+.article-prose tr:nth-child(even) td {
+  @apply bg-slate-50/50;
+}
+
+.article-prose img {
+  @apply my-6 rounded-xl border border-slate-200;
+}

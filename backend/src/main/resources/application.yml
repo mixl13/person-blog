@@ -1,0 +1,101 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+# ---------- 敏感配置说明 ----------
+# 数据库/Redis 密码、AI Key、OSS 密钥一律不写明文：
+#   优先读环境变量；未设置时回退到 application-local.yml（已 gitignore，仅本地存在）
+#   部署到服务器时，通过环境变量注入或在服务器上放置 application-local.yml
+spring:
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:local}
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 12MB
+
+  application:
+    name: person-blog-backend
+
+  # ---------- 数据源 ----------
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${DB_HOST:localhost}:3306/person_blog?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: ${DB_PASSWORD:}
+
+  # ---------- Redis ----------
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: 6379
+      database: 0
+      timeout: 5s
+      password: ${REDIS_PASSWORD:}
+
+  # ---------- Jackson ----------
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+
+  # ---------- Spring AI（OpenAI 兼容协议 → MiMo）----------
+  # 密钥可用环境变量 MIMO_API_KEY / MIMO_BASE_URL / MIMO_MODEL 覆盖
+  # 注意：base-url 不要带 /v1（Spring AI 会自动拼 /v1/chat/completions）
+  ai:
+    # 关闭 ChatClient 自动工具注入：MCP 工具由 AgentService 每次对话动态挂载
+    # （自动注入会在启动时就连 MCP，失败产生错误风暴，且成功时会与动态挂载重复）
+    chat:
+      client:
+        enabled: false
+    openai:
+      api-key: ${MIMO_API_KEY:}
+      base-url: ${MIMO_BASE_URL:https://api.xiaomimimo.com}
+      chat:
+        options:
+          model: ${MIMO_MODEL:mimo-v2.6-flash}
+          # 低温度：显著提升流式模式下工具调用（如 getCurrentTime）的遵循度，避免模型编造时间
+          temperature: 0.1
+
+# ---------- MyBatis-Plus ----------
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+
+# ---------- 自定义配置 ----------
+blog:
+  # Token 有效期（秒）：7 天
+  token-expire-seconds: 604800
+  # 文件上传目录
+  upload-dir: ./uploads
+  # 允许上传的后缀
+  upload-allow-exts: doc,docx,pdf,jpg,jpeg,png,gif,webp,txt,md
+  # 单文件大小限制（MB）
+  upload-max-size-mb: 10
+  # AI 对话上下文保留轮数
+  chat-context-rounds: 20
+
+# ---------- 阿里云 OSS ----------
+# 密钥只从环境变量加载，禁止明文写入配置文件：
+#   OSS_ACCESS_KEY_ID / OSS_ACCESS_KEY_SECRET
+aliyun:
+  oss:
+    access-key-id: ${OSS_ACCESS_KEY_ID:}
+    access-key-secret: ${OSS_ACCESS_KEY_SECRET:}
+    endpoint: oss-cn-chengdu.aliyuncs.com
+    bucket: qkwebmixl
+
+# ---------- 接口文档 ----------
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs

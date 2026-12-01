@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章 - Mixl的博客</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bgMain: '#fff1e0',
+                        teal: '#36d1c4',
+                        orangeDot: '#ff7043',
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .decor-circle {
+                border-radius: 999px;
+                position: absolute;
+                z-index: 0;
+            }
+            .article-card {
+                @apply bg-white/50 backdrop-blur rounded-xl p-5 shadow-sm hover:shadow-md transition-all;
+            }
+        }
+    </style>
+</head>
+<body class="bg-bgMain min-h-screen relative overflow-x-hidden">
+    <div class="decor-circle w-[320px] h-[320px] bg-teal/60 -left-[120px] bottom-0"></div>
+    <div class="decor-circle w-[280px] h-[280px] bg-teal/60 -right-[100px] -top-[100px]"></div>
+    <div class="decor-circle w-[50px] h-[50px] bg-teal/70 right-[24%] top-[16%]"></div>
+    <div class="decor-circle w-[40px] h-[40px] bg-orangeDot/80 left-[26%] bottom-[4%]"></div>
+
+    <header class="relative z-10 px-6 py-4 flex items-center gap-8 bg-[#fff1e0]/80 backdrop-blur">
+        <a href="index.html" class="text-blue-500 text-xl"><i class="fa fa-home"></i></a>
+        <a href="index.html" class="text-gray-600 text-lg">首页</a>
+        <a href="articles.html" class="text-blue-600 font-semibold text-lg">文章</a>
+        <a href="archive.html" class="text-gray-600 text-lg">归档</a>
+        <a href="tags.html" class="text-gray-600 text-lg">标签</a>
+        <a href="about.html" class="text-gray-600 text-lg">关于</a>
+        <a href="workspace.html" class="text-gray-600 text-lg">工作台</a>
+        <div class="ml-auto flex items-center gap-6">
+            <i class="fa fa-user-o text-xl text-gray-600"></i>
+            <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white">
+                <img src="https://picsum.photos/id/1005/100/100" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-8 py-10">
+        <h1 class="text-[42px] font-bold text-gray-800 mb-8">全部文章</h1>
+        <div class="space-y-5">
+            <div class="article-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">Redis 大 Key 治理思路总结</h3>
+                        <p class="text-gray-500 mt-2 text-sm">标签：Redis / 缓存 | 2026-10-10</p>
+                        <p class="text-gray-600 mt-2 text-sm">梳理生产中大key产生原因、检测方案和优化手段。</p>
+                    </div>
+                    <i class="fa fa-angle-right text-gray-400 mt-2"></i>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">RabbitMQ 延迟队列实践</h3>
+                        <p class="text-gray-500 mt-2 text-sm">标签：MQ / Java | 2026-10-02</p>
+                        <p class="text-gray-600 mt-2 text-sm">使用延迟插件实现订单超时关闭，踩坑记录。</p>
+                    </div>
+                    <i class="fa fa-angle-right text-gray-400 mt-2"></i>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">软考高级备考经验</h3>
+                        <p class="text-gray-500 mt-2 text-sm">标签：软考 | 2026-09-25</p>
+                        <p class="text-gray-600 mt-2 text-sm">从系统分析师角度梳理备考路线与答题技巧。</p>
+                    </div>
+                    <i class="fa fa-angle-right text-gray-400 mt-2"></i>
+                </div>
+            </div>
+            <div class="article-card">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="font-bold text-lg">MySQL 索引下推原理</h3>
+                        <p class="text-gray-500 mt-2 text-sm">标签：MySQL | 2026-09-12</p>
+                        <p class="text-gray-600 mt-2 text-sm">讲解ICP优化逻辑，搭配执行计划案例。</p>
+                    </div>
+                    <i class="fa fa-angle-right text-gray-400 mt-2"></i>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

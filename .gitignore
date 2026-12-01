@@ -1,0 +1,22 @@
+# ===== 依赖与构建产物 =====
+node_modules/
+dist/
+target/
+
+# ===== IDE =====
+.idea/
+*.iml
+
+# ===== Python =====
+__pycache__/
+*.pyc
+
+# ===== 本地敏感配置（密码/密钥，切勿提交） =====
+backend/src/main/resources/application-local.yml
+
+# ===== 运行时文件 =====
+uploads/
+*.log
+
+# ===== 不提交的备份 =====
+backup/
